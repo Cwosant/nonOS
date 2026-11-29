@@ -10,6 +10,7 @@
     pastry = {
       url = "github:MadMcCrow/pastry";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-compat.follows = "flake-compat";
     };
 
     # pinning tool
