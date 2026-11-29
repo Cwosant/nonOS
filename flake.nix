@@ -10,7 +10,6 @@
     pastry = {
       url = "github:MadMcCrow/pastry";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "flake-compat";
     };
 
     # pinning tool
@@ -18,19 +17,6 @@
       url = "github:MadMcCrow/nurl-channel";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.pastry.follows = "pastry";
-    };
-
-    # allows working without flakes
-    flake-compat = {
-      url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
-      flake = false;
-    };
-
-    #  auto define git hooks
-    git-hooks-nix = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "flake-compat";
     };
 
     # nixos installation
@@ -44,11 +30,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # secureboot support
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.pre-commit.inputs.flake-compat.follows = "flake-compat";
-    };
+    # lanzaboote = {
+    #  url = "github:nix-community/lanzaboote/v1.1.0";
+    #  inputs.nixpkgs.follows = "nixpkgs";
+    #};
 
     # better flatpak support
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";

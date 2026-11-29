@@ -3,7 +3,6 @@
 # .justfile :
 #       development justfile
 #
-mod packages
 
 set quiet # do not echo commands
 
