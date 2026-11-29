@@ -16,17 +16,12 @@
 }:
 with (mkModule config);
 with self.lib.options;
-let
-  # one backend per file in ./implementations
-  implementations = builtins.attr (inputs.pastry.genModAttr ./implementations);
-in
 {
   options = mkOptions {
     program = {
       name = mkStrOption "name for the update package" "${meta.name}-update";
       package = mkPkgOption "package to use to update the unlock nixpkgs version" null;
     };
-    implementation = mkEnumOption "How to produce a config path to import" implementations "nurl";
     service.name = mkStrOption "name of the service that updates the pin before nixos-upgrade runs" "${meta.name}-${moduleName}";
   };
 
