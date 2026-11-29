@@ -1,8 +1,11 @@
 # Non-OS
-
 Non-OS in my opiniated version of [NixOS](https://nixos.org/). we do not deploy like a normal NixOS installation.
 
 This repo contains the necessary Nix modules to build my systems. The modules provides what I consider necessary for my machines. this means that it may not fit your particular configuration. however there's options to control aspects of the modules. 
+
+## nonOS Flake
+
+Until a reasonable standard emerges (flakes are neither standard, nor reasonable), I use flakes as a shim. The glue lives in [pastry](https://github.com/MadMcCrow/pastry) (flake-parts, import-tree, formatting, package helpers). `flake.nix` only lists inputs and calls `pastry.lib.mkFlake`.
 
 ## concepts
 

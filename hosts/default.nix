@@ -9,7 +9,7 @@ args@{
 let
   inherit (inputs.nixpkgs) lib;
   # attrset of every configurations
-  configs = inputs.pastry.genModAttr ./configurations;
+  configs = inputs.pastry.lib.genModAttr ./configurations;
   # rename them with the naming scheme
   hosts = lib.mapAttrs' (
           n: v:
@@ -30,7 +30,7 @@ in
         # not really a good idea, but allows installing same host
         # on different machines
         platform = builtins.currentSystem;
-        modules = [ hosts ];
+        modules = [ v ];
         specialArgs.${self.lib.meta.name} = self;
       }
     ) hosts;

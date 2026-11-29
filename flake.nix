@@ -6,10 +6,17 @@
     # nixpkgs
     nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
 
-    # flake support
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
+    # flake tooling (flake-parts, import-tree, treefmt-nix, packages helpers)
+    pastry = {
+      url = "github:MadMcCrow/pastry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # pinning tool
+    nurl-channel = {
+      url = "github:MadMcCrow/nurl-channel";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pastry.follows = "pastry";
     };
 
     # allows working without flakes
@@ -17,22 +24,6 @@
       url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
       flake = false;
     };
-
-    # auto format
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    pastry = {
-      url = "github:MadMcCrow/pastry";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-compat.follows = "flake-compat";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        };
-      };
 
     #  auto define git hooks
     git-hooks-nix = {
@@ -55,8 +46,9 @@
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.pre-commit.follows = "git-hooks-nix";
+      inputs.pre-commit.inputs.flake-compat.follows = "flake-compat";
     };
+
     # better flatpak support
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
@@ -66,6 +58,39 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  # shim
-  outputs = inputs: import ./flake inputs;
+
+  outputs =
+    inputs@{ pastry, ... }:
+    pastry.lib.mkFlake inputs (
+      { self, ... }:
+      {
+        imports = [
+          ./dev
+          ./hosts
+          ./iso
+          ./image
+          ./lib
+          ./modules
+          ./packages
+        ]
+        # use all pastry modules
+        ++ builtins.attrValues pastry.flakeModules;
+
+        pastry = {
+          # extra formatters (nix ones come from pastry)
+          fmt.extraConfig.programs = {
+            isort.enable = true;
+            shellcheck.enable = true;
+          };
+          # packages from ./packages and ./src
+          packages = {
+            paths = pastry.lib.listNixPkgs ./packages ++ pastry.lib.listNixPkgs ./src;
+            specialArgs = _: { inherit self inputs; };
+          };
+        };
+      }
+    )
+    // {
+      inherit (inputs) nixpkgs;
+    };
 }

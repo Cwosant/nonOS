@@ -1,6 +1,5 @@
 # flake part module for pre-commit
 {
-  withSystem,
   inputs,
   ...
 }:

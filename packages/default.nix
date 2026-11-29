@@ -1,39 +1,21 @@
-# flake part module for packages
-args@{
-  inputs,
-  self,
-  ...
-}:
+# flake part module for package tooling
+# the packages themselves are listed in flake.nix (pastry.packages.paths)
+{ ... }:
 {
   perSystem =
+    { pkgs, lib, ... }:
     {
-      pkgs,
-      lib,
-      ...
-    }:
-    with lib;
-    with builtins;
-    {
-      packages =
-        with self.lib;
-        genPkgs {
-          inherit pkgs args;
-          paths = listNixPkgs ./.;
-        };
-
       # add an update script
       apps.update =
-        with pkgs;
         let
-          # update pinned sources
-          script = writeShellScriptBin "update-pins" ''
-            root=$(${getExe git} rev-parse --show-toplevel)
-            ${getExe npins} -d "$root/packages/_npins" update
+          script = pkgs.writeShellScriptBin "update-pins" ''
+            root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
+            ${lib.getExe pkgs.npins} -d "$root/packages/_npins" update
           '';
         in
         {
           type = "app";
-          program = "${getExe script}";
+          program = lib.getExe script;
         };
     };
 }

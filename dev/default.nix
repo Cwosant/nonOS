@@ -1,14 +1,9 @@
 # flake part module for pre-commit
-{
-  withSystem,
-  inputs,
-  ...
-}:
+_ :
 {
   # import subfolder
   imports = [
     ./pre-commit.nix
     ./shell.nix
-    ./treefmt.nix
   ];
 }
