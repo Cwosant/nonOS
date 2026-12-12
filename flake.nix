@@ -29,7 +29,8 @@
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # secureboot support
+
+    # secureboot support :
     # lanzaboote = {
     #  url = "github:nix-community/lanzaboote/v1.1.0";
     #  inputs.nixpkgs.follows = "nixpkgs";
