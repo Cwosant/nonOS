@@ -1,0 +1,10 @@
+[package]
+name = "nonos-update"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+eyre = "0.6"
+nurl-channel = { git = "https://github.com/MadMcCrow/nurl-channel", branch = "main", features = ["small"] }
+serde = { version = "1", features = ["derive"] }
