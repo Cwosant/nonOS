@@ -1,0 +1,100 @@
+# unlock-update
+# nonOS updater for the unlock module
+#
+# TODO :
+# - patch Cargo.toml to use nonOS' `meta.version`, `pname`, `exe` and `description`
+# - use nurl-channel from nix pinned input (and nurl from the child pinned input)
+# - make wrapped a function : it may needs to take environment variables at build time
+#     - envvars set from the OS module
+{
+  lib,
+  symlinkJoin,
+  craneLib,
+  pkg-config,
+  makeWrapper,
+  nix,
+  openssl,
+  libgit2,
+  zlib,
+  ...
+}:
+let
+
+  # config :
+  pname = "unlock-update";
+  description = "update nonOS sources";
+  exe = "nup"; # shorter command name
+  dir = ./nup;
+
+
+  # paths :
+  toml = lib.fromTOML (builtins.readFile dir + "/Cargo.toml");
+  src = craneLib.cleanCargoSource dir;
+
+
+
+  # build unwrapped first to avoid unecessary rebuilds when making non-rust changes
+  unwrapped =
+    let
+      # use the flake input as the checkout of the nurl git dependency
+      cargoVendorDir = craneLib.vendorCargoDeps {
+        inherit src;
+        overrideVendorGitCheckout =
+          ps: drv:
+          if lib.any (p: lib.hasPrefix "git+https://github.com/MadMcCrow/nurl" p.source) ps then
+            drv.overrideAttrs (_: {
+              src = nurl-src;
+            })
+          else
+            drv;
+      };
+      commonArgs = {
+        inherit src cargoVendorDir;
+        inherit (toml.package) name version;
+        strictDeps = true;
+        nativeBuildInputs = [
+          pkg-config
+          makeWrapper
+        ];
+        buildInputs = [
+          openssl
+          libgit2
+          zlib
+        ];
+        # try to build without location details (stack trace) for smaller binary
+        # RUSTFLAGS = "-ZLocation-detail=none";
+        # Only supported by nightly rust, and it would require extra packaging work
+      };
+    in
+    craneLib.buildPackage (
+      commonArgs
+      // {
+        pname = "${toml.package.name}-unwrapped";
+        cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+        meta = {
+          inherit description;
+          license = lib.licenses.mit;
+          mainProgram = toml.package.name;
+          platforms = lib.platforms.unix;
+        };
+      }
+    );
+
+in
+symlinkJoin {
+  inherit pname;
+  paths = [ unwrapped ];
+  nativeBuildInputs = [ makeWrapper ];
+
+  postBuild = ''
+    # Remove the symlink to the old binary name from the output
+    rm $out/bin/${toml.package.name}
+    # make the wrapper from the correct path
+    makeWrapper ${lib.getExe unwrapped} $out/bin/${exe} \
+          --set PATH ${lib.makeBinPath [ nix ]}
+  '';
+  # inherit meta, override mainProgram
+  meta = unwrapped.meta // {
+    mainProgram = exe;
+  };
+}
