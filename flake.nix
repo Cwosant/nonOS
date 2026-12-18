@@ -12,11 +12,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # rust build tool support
+    crane.url = "github:ipetkov/crane";
+
     # pinning tool
     nurl-channel = {
       url = "github:MadMcCrow/nurl-channel";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.pastry.follows = "pastry";
+      inputs.crane.follows = "crane";
     };
 
     # nixos installation
@@ -58,7 +62,7 @@
           ./image
           ./lib
           ./modules
-          ./packages
+          #./packages
         ]
         # use all pastry modules
         ++ builtins.attrValues pastry.flakeModules;
@@ -72,7 +76,10 @@
           # packages from ./packages and ./src
           packages = {
             paths = pastry.lib.listNixPkgs ./packages ++ pastry.lib.listNixPkgs ./src;
-            specialArgs = _: { inherit self inputs; };
+            specialArgs = { pkgs, ... }: {
+              inherit self inputs;
+              craneLib = inputs.crane.mkLib pkgs;
+            };
           };
         };
       }

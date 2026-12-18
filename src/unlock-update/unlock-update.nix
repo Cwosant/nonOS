@@ -7,6 +7,8 @@
 # - make wrapped a function : it may needs to take environment variables at build time
 #     - envvars set from the OS module
 {
+  inputs,
+  self,
   lib,
   symlinkJoin,
   craneLib,
@@ -26,12 +28,9 @@ let
   exe = "nup"; # shorter command name
   dir = ./nup;
 
-
   # paths :
   toml = lib.fromTOML (builtins.readFile dir + "/Cargo.toml");
   src = craneLib.cleanCargoSource dir;
-
-
 
   # build unwrapped first to avoid unecessary rebuilds when making non-rust changes
   unwrapped =
@@ -41,9 +40,9 @@ let
         inherit src;
         overrideVendorGitCheckout =
           ps: drv:
-          if lib.any (p: lib.hasPrefix "git+https://github.com/MadMcCrow/nurl" p.source) ps then
+          if lib.any (p: lib.hasPrefix "git+https://github.com/MadMcCrow/nurl-channel" p.source) ps then
             drv.overrideAttrs (_: {
-              src = nurl-src;
+              src = inputs.nurl-channel;
             })
           else
             drv;
@@ -83,6 +82,7 @@ let
 in
 symlinkJoin {
   inherit pname;
+  inherit (self.lib.meta) version;
   paths = [ unwrapped ];
   nativeBuildInputs = [ makeWrapper ];
 

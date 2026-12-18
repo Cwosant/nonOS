@@ -86,7 +86,7 @@ let
     );
 
   # default imports everything
-  default =  _: {
+  default = _: {
     imports = builtins.attrValues modules;
     # disable image to ensure it works
     config.nonOS.image.enable = false;
@@ -98,6 +98,7 @@ let
   #  nixpkgs = inputs.nixpkgs;
   #  nonOS = self;
   # }) ]; }).options.nonOS;
-in {
+in
+{
   flake.nixosModules = modules;
 }

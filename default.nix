@@ -8,6 +8,6 @@ let
     sha256 = flake-compat-node.locked.narHash;
   };
 in
-import flake-compat {
+(import flake-compat {
   src = root;
-}.(import ./flake/compat.nix).defaultNix
+}).defaultNix

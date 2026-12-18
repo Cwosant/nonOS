@@ -52,10 +52,11 @@ with self.lib.options;
       {
         # we don't want image to be enabled when adding unlock
         # this is meant for non-atomic updates
-        assertion = let
-          optionTrue = name: lib.attrByPath (lib.splitString "." name) false config;
-        in
-        !((optionTrue "${meta.name}.image.enable") || (optionTrue "image.repart.enable"));
+        assertion =
+          let
+            optionTrue = name: lib.attrByPath (lib.splitString "." name) false config;
+          in
+          !((optionTrue "${meta.name}.image.enable") || (optionTrue "image.repart.enable"));
         message = "${moduleName} conflicts with image, only use one at a time";
       }
     ];

@@ -12,8 +12,7 @@ let
 in
 {
   # import all
-  flake.lib = inputs.pastry.lib // (lib.genAttrs' files (
-    x:
-    lib.nameValuePair (inputs.pastry.lib.modName x) (import x args)
-  ));
+  flake.lib =
+    inputs.pastry.lib
+    // (lib.genAttrs' files (x: lib.nameValuePair (inputs.pastry.lib.modName x) (import x args)));
 }

@@ -12,9 +12,11 @@ let
   configs = inputs.pastry.lib.genModAttr ./configurations;
   # rename them with the naming scheme
   hosts = lib.mapAttrs' (
-          n: v:
-          lib.nameValuePair (import ./names.nix).${n}
-          [v {networking.hostName = lib.mkDefault n;}]
+    n: v:
+    lib.nameValuePair (import ./names.nix).${n} [
+      v
+      { networking.hostName = lib.mkDefault n; }
+    ]
   ) configs;
 in
 {
@@ -25,7 +27,7 @@ in
     inherit hosts;
     # and as built configuration
     nixosConfigurations = lib.mapAttrs (
-    n: v:
+      n: v:
       lib.nixosSystem {
         # not really a good idea, but allows installing same host
         # on different machines

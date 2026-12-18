@@ -63,7 +63,7 @@ in
     # the sources :
     nixpkgs = mkStrOption "nix expression that evaluates to the nixpkgs path, in the system.nix file" "<nixpkgs>";
     ${meta.name} = lib.mkOptions {
-      description = "how to fetch ${meta.name}" ;
+      description = "how to fetch ${meta.name}";
       type = with lib.types; nullOr str;
       default = null;
     };

@@ -20,7 +20,7 @@
       # local llm support :not recommended because it's heavy
       llmserver = callPackage (self + "/packages/ai/llama-cpp.nix") inputs;
       #
-      srcDependencies = lib.flatten (map (x: x.nativeBuildInputs or []) (attrValues self.packages));
+      srcDependencies = lib.flatten (map (x: x.nativeBuildInputs or [ ]) (attrValues self.packages));
     in
     {
       # built dev shell with everything
@@ -40,8 +40,8 @@
             just
             git
             fzf
-          ] ++
-          srcDependencies;
+          ]
+          ++ srcDependencies;
         };
 
         llm = mkShellNoCC {

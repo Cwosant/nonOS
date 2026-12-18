@@ -1,9 +1,8 @@
 # flake part module for pre-commit
-_ :
-{
+_: {
   # import subfolder
   imports = [
-    ./pre-commit.nix
+    #./pre-commit.nix
     ./shell.nix
   ];
 }

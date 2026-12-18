@@ -5,8 +5,27 @@ args@{
   inputs,
   ...
 }:
-with self.nixosModules; {
-    appliance = [ customization image security storage ];
-    pc = [ audio customization desktop security storage unlock ];
-    server = [ audio customization security storage unlock ];
-  }
+with self.nixosModules;
+{
+  appliance = [
+    customization
+    image
+    security
+    storage
+  ];
+  pc = [
+    audio
+    customization
+    desktop
+    security
+    storage
+    unlock
+  ];
+  server = [
+    audio
+    customization
+    security
+    storage
+    unlock
+  ];
+}

@@ -22,14 +22,14 @@ let
 in
 {
   options = mkOptions {
-      package = mkPkgOption "package to use to update the unlock nixpkgs version" updatePackage;
-      # TODO :
-      # add configuration for services :
-      #  - notification service
-      #  - update service
-      #  ??
-    };
+    package = mkPkgOption "package to use to update the unlock nixpkgs version" updatePackage;
+    # TODO :
+    # add configuration for services :
+    #  - notification service
+    #  - update service
+    #  ??
   };
+
   config = mkIfEnable (
     lib.mkMerge [
       # assertion to prevent edge cases
@@ -70,7 +70,7 @@ in
         };
       })
       {
-        environment.systemPackages = [rebuild];
+        environment.systemPackages = [ rebuild ];
       }
     ]
   );
