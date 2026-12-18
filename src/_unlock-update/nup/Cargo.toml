@@ -6,5 +6,5 @@ edition = "2024"
 [dependencies]
 clap = { version = "4", features = ["derive", "env"] }
 eyre = "0.6"
-nurl-channel = { git = "https://github.com/MadMcCrow/nurl-channel", branch = "main", features = ["small"] }
+nurl-channel = { git = "https://github.com/Cwosant/nurl-channel", branch = "main", features = ["small"] }
 serde = { version = "1", features = ["derive"] }

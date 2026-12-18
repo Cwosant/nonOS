@@ -23,6 +23,6 @@ in
   version = tag + (if self ? dirtyShortRev then "-dirty" else "");
   name = "nonOS";
   status = "dev";
-  flake_url = "https://github.com/MadMcCrow/nonOS";
+  flake_url = "https://github.com/Cwosant/nonOS";
   licence = lib.licenses.mit;
 }

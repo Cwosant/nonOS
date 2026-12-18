@@ -412,13 +412,13 @@
       "locked": {
         "lastModified": 1796058898,
         "narHash": "sha256-9wyPNO5Mo6D23q6D8SpaVhHp9xzyE5K7apshpjL3YPE=",
-        "owner": "MadMcCrow",
+        "owner": "Cwosant",
         "repo": "nurl",
         "rev": "57e003f4f10ef6e6d3437be96379e64ef14d5d56",
         "type": "github"
       },
       "original": {
-        "owner": "MadMcCrow",
+        "owner": "Cwosant",
         "repo": "nurl",
         "type": "github"
       }

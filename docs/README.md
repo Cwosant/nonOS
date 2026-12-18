@@ -5,7 +5,7 @@ This repo contains the necessary Nix modules to build my systems. The modules pr
 
 ## nonOS Flake
 
-Until a reasonable standard emerges (flakes are neither standard, nor reasonable), I use flakes as a shim. The glue lives in [pastry](https://github.com/MadMcCrow/pastry) (flake-parts, import-tree, formatting, package helpers). `flake.nix` only lists inputs and calls `pastry.lib.mkFlake`.
+Until a reasonable standard emerges (flakes are neither standard, nor reasonable), I use flakes as a shim. The glue lives in [pastry](https://github.com/Cwosant/pastry) (flake-parts, import-tree, formatting, package helpers). `flake.nix` only lists inputs and calls `pastry.lib.mkFlake`.
 
 ## concepts
 
