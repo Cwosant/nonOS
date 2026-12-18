@@ -7,12 +7,13 @@ args@{
 }:
 with builtins;
 let
+  pastrylib = inputs.pastry.lib;
   # get all the paths to import (everything but the default)
-  files = inputs.pastry.listImportChildren ./.;
+  files = pastrylib.listImportChildren ./.;
 in
 {
   # import all
   flake.lib =
-    inputs.pastry.lib
-    // (lib.genAttrs' files (x: lib.nameValuePair (inputs.pastry.lib.modName x) (import x args)));
+    pastrylib
+    // (lib.genAttrs' files (x: lib.nameValuePair (pastrylib.modName x) (import x args)));
 }

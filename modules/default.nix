@@ -62,7 +62,7 @@ let
     in
     _: {
       # import apply all the submodules
-      imports = inputs.pastry.importApplyLeaves {
+      imports = inputs.pastry.lib.importApplyLeaves {
         dir = modulePath;
         func = moduleArgs;
       };

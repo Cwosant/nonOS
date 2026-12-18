@@ -45,7 +45,7 @@
           "pastry",
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay"
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1797333141,
@@ -410,11 +410,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796058898,
-        "narHash": "sha256-9wyPNO5Mo6D23q6D8SpaVhHp9xzyE5K7apshpjL3YPE=",
+        "lastModified": 1797341428,
+        "narHash": "sha256-0nqAZcOyjTu4c/j7/BiZ/6TtrZzRh4M9EyI5360bpmQ=",
         "owner": "Cwosant",
         "repo": "nurl",
-        "rev": "57e003f4f10ef6e6d3437be96379e64ef14d5d56",
+        "rev": "218b727f65f0f5c356fbce43d1e12cad161fdf0c",
         "type": "github"
       },
       "original": {
@@ -434,14 +434,15 @@
         "nurl": "nurl",
         "pastry": [
           "pastry"
-        ]
+        ],
+        "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797280043,
-        "narHash": "sha256-FtdF7HzRYRsIqEJSchL9p3h7IarW3/oJSRP1OxwlkZY=",
+        "lastModified": 1797624614,
+        "narHash": "sha256-Mq5B7YCkG0e1NmlNWFUukv1CXVnRUlL1sMFjc+oM3R0=",
         "owner": "Cwosant",
         "repo": "nurl-channel",
-        "rev": "0318fcc121b75f5b4e080a15f91e6f710e2937a1",
+        "rev": "c786075e5dc1cdf8e44c4f34895b41f67484e1c7",
         "type": "github"
       },
       "original": {
@@ -463,11 +464,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797598264,
-        "narHash": "sha256-q4EWe97jPfgjCJb5VPaS8I3JCW/HLSMaWURLzHcPJ9w=",
+        "lastModified": 1797624064,
+        "narHash": "sha256-bEydStWIwG+oDchIgc+TOeMrizef6bg00PIQe56nfVg=",
         "owner": "Cwosant",
         "repo": "pastry",
-        "rev": "61de91e4180e76b1fbfcde5fd49ff6a0f73a8b9e",
+        "rev": "1217c56a08fcb2a6d19570ac87cfa5373ab07858",
         "type": "github"
       },
       "original": {
@@ -489,6 +490,27 @@
       }
     },
     "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nurl-channel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797580610,
+        "narHash": "sha256-yTvztENzFoHl44aZNdsOdNxVQ5RQfOhcO7C7+hGAviA=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "7fa794cf6ea35b7d64455be9972fdd967d5748d5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "pastry",
