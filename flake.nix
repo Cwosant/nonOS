@@ -4,11 +4,11 @@
 
   inputs = {
     # nixpkgs
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
 
     # flake tooling (flake-parts, import-tree, treefmt-nix, packages helpers)
     pastry = {
-      url = "github:MadMcCrow/pastry";
+      url = "github:Cwosant/pastry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -17,7 +17,7 @@
 
     # pinning tool
     nurl-channel = {
-      url = "github:MadMcCrow/nurl-channel";
+      url = "github:Cwosant/nurl-channel";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.pastry.follows = "pastry";
       inputs.crane.follows = "crane";
@@ -75,7 +75,10 @@
           };
           # packages from ./packages and ./src
           packages = {
-            paths = pastry.lib.listNixPkgs ./packages ++ pastry.lib.listNixPkgs ./src;
+            paths = inputs.nixpkgs.lib.flatten (map (x: pastry.lib.listNixPkgs) [
+              ./packages
+              # ./src
+            ]);
             specialArgs = { pkgs, ... }: {
               inherit self inputs;
               craneLib = inputs.crane.mkLib pkgs;
