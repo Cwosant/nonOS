@@ -37,7 +37,7 @@ let
   overrideGit =
     overrides: ps: drv:
     let
-      match = lib.findFirst (url: lib.any (p: lib.hasPrefix url p.source) ps) null (
+      match = lib.findFirst (url: lib.any (p: lib.hasPrefix "${url}?" p.source) ps) null (
         builtins.attrNames overrides
       );
     in

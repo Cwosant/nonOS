@@ -1,26 +1,11 @@
 //! main entrypoint
+mod commands;
+mod envvars;
 
-// deps
-use clap::parser;
-
-// ours
-use crate::{
-    Install,
-    Update,
-    Notify,
-};
-
-/// the different commands, as an enum for cli
-#[derive(Debug, Clone, Subcommand)]
-pub enum Command {
-    /// install the pins
-    Install(Install),
-    /// Update the pins
-    Update(Update),
-    /// Notify
-    Notify(Notify),
-}
-
+use std::path::PathBuf;
+use std::process::ExitCode;
+use clap::Parser;
+use crate::commands::Command;
 
 /// the actual CLI arguments
 #[derive(Parser)]
@@ -34,7 +19,13 @@ pub struct Cli {
     pub command: Command,
 }
 
-fn main() {
+fn main() -> ExitCode {
     let cli = Cli::parse();
-    println!("Hello, world!");
+    match cli.command.run(cli.dir.as_path()) {
+        Ok(_) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("error: {error:#}");
+            ExitCode::FAILURE
+        }
+    }
 }
