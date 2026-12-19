@@ -32,21 +32,29 @@ let
   toml = lib.fromTOML (lib.strings.unsafeDiscardStringContext (builtins.readFile (dir + "/Cargo.toml")));
   src = craneLib.cleanCargoSource dir;
 
+  # add our helpers for override
+  overrideGit = overrides : ps: drv :
+    let
+      matchingOverride = lib.findFirst
+        (url: lib.hasPrefix url ps.source)
+        null
+        (builtins.attrNames overrides);
+    in
+    if matchingOverride != null then
+      drv.overrideAttrs (_: {
+        src = overrides.${matchingOverride};
+      })
+    else
+      drv;
+
   # build unwrapped first to avoid unecessary rebuilds when making non-rust changes
   unwrapped =
     let
-      # use the flake input as the checkout of the nurl git dependency
-      cargoVendorDir = craneLib.vendorCargoDeps {
-        inherit src;
-        overrideVendorGitCheckout =
-          ps: drv:
-          if lib.any (p: lib.hasPrefix "git+https://github.com/Cwosant/nurl-channel" p.source) ps then
-            drv.overrideAttrs (_: {
-              src = inputs.nurl-channel;
-            })
-          else
-            drv;
-      };
+    cargoVendorDir = overrideGit {
+         "git+https://github.com/Cwosant/nurl-channel" = inputs.nurl-channel;
+         "git+https://github.com/Cwosant/nurl" = inputs.nurl-channel.inputs.nurl;
+       };
+
       commonArgs = {
         inherit src cargoVendorDir;
         inherit (toml.package) name version;
