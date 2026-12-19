@@ -29,7 +29,7 @@ let
   dir = ./nup;
 
   # paths :
-  toml = lib.fromTOML (builtins.readFile (dir + "/Cargo.toml"));
+  toml = lib.fromTOML (lib.strings.unsafeDiscardStringContext (builtins.readFile (dir + "/Cargo.toml")));
   src = craneLib.cleanCargoSource dir;
 
   # build unwrapped first to avoid unecessary rebuilds when making non-rust changes

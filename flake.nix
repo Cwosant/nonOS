@@ -75,9 +75,9 @@
           };
           # packages from ./packages and ./src
           packages = {
-            paths = inputs.nixpkgs.lib.flatten (map (x: pastry.lib.listNixPkgs) [
+            paths = inputs.nixpkgs.lib.flatten (map pastry.lib.listNixPkgs [
               ./packages
-              # ./src
+              ./src
             ]);
             specialArgs = { pkgs, ... }: {
               inherit self inputs;
