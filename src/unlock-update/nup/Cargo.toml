@@ -7,5 +7,5 @@ edition = "2024"
 libc = "0.2"
 clap = { version = "4", features = ["derive", "env"] }
 eyre = "0.6"
-nurl-channel = { git = "https://github.com/Cwosant/nurl-channel", branch = "main", features = ["small"] }
+nurl-channel = { git = "https://github.com/Cwosant/nurl-channel", branch = "main", default-features = false, features = ["small"] }
 serde = { version = "1", features = ["derive"] }
