@@ -23,7 +23,7 @@
 let
 
   # config :
-  pname = "unlock-update";
+  name = "unlock-update";
   description = "update nonOS sources";
   exe = "nup"; # shorter command name
   dir = ./nup;
@@ -81,7 +81,7 @@ let
 
 in
 symlinkJoin {
-  inherit pname;
+  inherit name;
   inherit (self.lib.meta) version;
   paths = [ unwrapped ];
   nativeBuildInputs = [ makeWrapper ];
