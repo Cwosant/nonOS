@@ -33,27 +33,26 @@ let
   src = craneLib.cleanCargoSource dir;
 
   # add our helpers for override
-  overrideGit = overrides : ps: drv :
+  # override git checkouts of vendored deps
+  overrideGit =
+    overrides: ps: drv:
     let
-      matchingOverride = lib.findFirst
-        (url: lib.hasPrefix url ps.source)
-        null
-        (builtins.attrNames overrides);
+      match = lib.findFirst (url: lib.any (p: lib.hasPrefix url p.source) ps) null (
+        builtins.attrNames overrides
+      );
     in
-    if matchingOverride != null then
-      drv.overrideAttrs (_: {
-        src = overrides.${matchingOverride};
-      })
-    else
-      drv;
+    if match != null then drv.overrideAttrs (_: { src = overrides.${match}; }) else drv;
 
   # build unwrapped first to avoid unecessary rebuilds when making non-rust changes
   unwrapped =
     let
-    cargoVendorDir = overrideGit {
-         "git+https://github.com/Cwosant/nurl-channel" = inputs.nurl-channel;
-         "git+https://github.com/Cwosant/nurl" = inputs.nurl-channel.inputs.nurl;
-       };
+      cargoVendorDir = craneLib.vendorCargoDeps {
+        inherit src;
+        overrideVendorGitCheckout = overrideGit {
+          "git+https://github.com/Cwosant/nurl-channel" = inputs.nurl-channel;
+          "git+https://github.com/Cwosant/nurl" = inputs.nurl-channel.inputs.nurl;
+        };
+      };
 
       commonArgs = {
         inherit src cargoVendorDir;
