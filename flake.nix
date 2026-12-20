@@ -62,7 +62,8 @@
           ./image
           ./lib
           ./modules
-          #./packages
+          ./src
+          ./packages
         ]
         # use all pastry modules
         ++ builtins.attrValues pastry.flakeModules;
@@ -73,21 +74,13 @@
             isort.enable = true;
             shellcheck.enable = true;
           };
-          # packages from ./packages and ./src
-          packages = {
-            paths = inputs.nixpkgs.lib.flatten (map pastry.lib.listNixPkgs [
-              ./packages
-              ./src
-            ]);
-            specialArgs = { pkgs, ... }: {
+            # allows building rust programs
+            packages.specialArgs = { pkgs, ... }: {
               inherit self inputs;
               craneLib = inputs.crane.mkLib pkgs;
             };
-          };
+
         };
       }
-    )
-    // {
-      inherit (inputs) nixpkgs;
-    };
+    );
 }

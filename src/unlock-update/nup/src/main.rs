@@ -1,6 +1,10 @@
 //! main entrypoint
+// development, we'll fix warnings later
+#![allow(warnings)]
+
 mod commands;
 mod envvars;
+mod nixos;
 
 use crate::commands::Command;
 use clap::Parser;
@@ -12,7 +16,7 @@ use std::process::ExitCode;
 #[command(version, about)]
 pub struct Cli {
     /// where to do it
-    #[arg(short = 'c', env = prefixed_env!("CONFIG_DIR"))]
+    #[arg(short = 'c', long = "config", env = prefixed_env!("CONFIG_DIR"))]
     pub dir: PathBuf,
     /// what to do exactly
     #[command(subcommand)]

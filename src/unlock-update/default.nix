@@ -15,6 +15,7 @@
   pkg-config,
   makeWrapper,
   nix,
+  nixos-rebuild-ng,
   openssl,
   libgit2,
   zlib,
@@ -98,7 +99,7 @@ symlinkJoin {
     rm $out/bin/${toml.package.name}
     # make the wrapper from the correct path
     makeWrapper ${lib.getExe unwrapped} $out/bin/${exe} \
-          --set PATH ${lib.makeBinPath [ nix ]}
+          --set PATH ${lib.makeBinPath [ nix nixos-rebuild-ng]}
   '';
   # inherit meta, override mainProgram
   meta = unwrapped.meta // {

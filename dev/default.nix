@@ -4,5 +4,6 @@ _: {
   imports = [
     #./pre-commit.nix
     ./shell.nix
+    ./llm.nix
   ];
 }

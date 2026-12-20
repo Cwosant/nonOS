@@ -9,3 +9,11 @@ clap = { version = "4", features = ["derive", "env"] }
 eyre = "0.6"
 nurl-channel = { git = "https://github.com/Cwosant/nurl-channel", branch = "main", default-features = false, features = ["small"] }
 serde = { version = "1", features = ["derive"] }
+tera = "2"
+
+[profile.release]
+opt-level = "s" # optimise for speed with 2,3, for size with "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -14,13 +14,8 @@ rejust := quote(just_executable()) + " --justfile " + quote(justfile())
 _ :
     {{rejust}} --choose
 
-[parallel]
-update : _update_template _update_packages
-
-_update_template :
-    just ostool template update
-
-_update_packages :
+# [parallel]
+update :
     just packages update
 
 options :

@@ -822,6 +822,7 @@ dependencies = [
  "libc",
  "nurl-channel",
  "serde",
+ "tera",
 ]
 
 [[package]]
@@ -849,7 +850,7 @@ dependencies = [
 [[package]]
 name = "nurl-channel"
 version = "0.1.0"
-source = "git+https://github.com/Cwosant/nurl-channel?branch=main#a7999a72a2216ea7dde70de0f08d56cfdb4d1f2e"
+source = "git+https://github.com/Cwosant/nurl-channel?branch=main#047c3d7a7e1b208d0149804f5277858285b93187"
 dependencies = [
  "clap",
  "eyre",
@@ -1213,6 +1214,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "tera"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "61e0cadeeb54426080b4c5395d59769ce8293f542cc25511c167c742b2175809"
+dependencies = [
+ "serde",
 ]
 
 [[package]]
