@@ -3,13 +3,19 @@ name = "nup"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = []
+template-tera = ["dep:tera"]
+template-minijinja = ["dep:minijinja"]
+
 [dependencies]
 libc = "0.2"
 clap = { version = "4", features = ["derive", "env"] }
 eyre = "0.6"
 nurl-channel = { git = "https://github.com/Cwosant/nurl-channel", branch = "main", default-features = false, features = ["small"] }
 serde = { version = "1", features = ["derive"] }
-tera = "2"
+tera = { version = "2", optional = true }
+minijinja = { version = "3", optional = true, features = ["serde"] }
 
 [profile.release]
 opt-level = "s" # optimise for speed with 2,3, for size with "s"

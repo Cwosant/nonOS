@@ -1,9 +1,10 @@
 //! nixos-rebuild wrapper in rust
 
-use eyre::{Context, Result};
 use std::process::Command;
 
-pub fn nixos_rebuild(args: &[&str]) -> Result<()> {
+use eyre::{Context, Result};
+
+pub fn nixos_rebuild(args:&[&str]) -> Result<()> {
     let status = Command::new("nixos-rebuild-ng")
         .args(args)
         .status()

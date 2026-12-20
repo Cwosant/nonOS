@@ -3,11 +3,13 @@ mod install;
 mod notify;
 mod update;
 
-use clap::Subcommand;
-use eyre::Result;
 use std::path::Path;
 
-use {install::Install, notify::Notify, update::Update};
+use clap::Subcommand;
+use eyre::Result;
+use install::Install;
+use notify::Notify;
+use update::Update;
 
 /// the different commands, as an enum for cli
 #[derive(Debug, Clone, Subcommand)]
@@ -22,7 +24,7 @@ pub(crate) enum Command {
 
 impl Command {
     /// pass argument to subcommand, this is just a switch
-    pub fn run(&self, directory: &Path, dry_run: bool) -> Result<()> {
+    pub fn run(&self, directory:&Path, dry_run:bool) -> Result<()> {
         // run subcommand
         match self {
             Command::Install(x) => x.install(directory, dry_run)?,

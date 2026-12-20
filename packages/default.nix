@@ -7,6 +7,7 @@
   ...
 }:
 {
+  # add the packages as
   pastry.packages.paths = inputs.pastry.lib.listNixPkgs
     ./.;
 

@@ -31,7 +31,12 @@ let
 
   # paths :
   toml = lib.fromTOML (lib.strings.unsafeDiscardStringContext (builtins.readFile (dir + "/Cargo.toml")));
-  src = craneLib.cleanCargoSource dir;
+  src = lib.cleanSourceWith {
+    src = dir;
+    filter = path: type:
+      (craneLib.filterCargoSources path type)
+      || lib.hasSuffix ".j2" path;
+  };
 
   # add our helpers for override
   # override git checkouts of vendored deps
@@ -78,6 +83,7 @@ let
       // {
         pname = "${toml.package.name}-unwrapped";
         cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+        cargoExtraArgs = "--no-default-features --features template-minijinja"; # use template-tera
         meta = {
           inherit description;
           license = lib.licenses.mit;

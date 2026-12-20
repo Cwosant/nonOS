@@ -6,10 +6,12 @@ mod commands;
 mod envvars;
 mod nixos;
 
-use crate::commands::Command;
-use clap::Parser;
 use std::path::PathBuf;
 use std::process::ExitCode;
+
+use clap::Parser;
+
+use crate::commands::Command;
 
 /// the actual CLI arguments
 #[derive(Parser)]
@@ -17,12 +19,12 @@ use std::process::ExitCode;
 pub struct Cli {
     /// where to do it
     #[arg(short = 'c', long = "config", env = prefixed_env!("CONFIG_DIR"))]
-    pub dir: PathBuf,
+    pub dir:PathBuf,
     /// what to do exactly
     #[command(subcommand)]
-    pub command: Command,
+    pub command:Command,
     #[arg(short = 'n', long = "dry-run")]
-    pub dry_run: bool,
+    pub dry_run:bool,
 }
 
 /// NOT unsafe actually
