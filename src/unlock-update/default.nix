@@ -63,6 +63,7 @@ let
       commonArgs = {
         inherit src cargoVendorDir;
         inherit (toml.package) name version;
+        # cargoExtraArgs = "--no-default-features --features template-minijinja";
         strictDeps = true;
         nativeBuildInputs = [
           pkg-config
@@ -83,7 +84,6 @@ let
       // {
         pname = "${toml.package.name}-unwrapped";
         cargoArtifacts = craneLib.buildDepsOnly commonArgs;
-        cargoExtraArgs = "--no-default-features --features template-minijinja"; # use template-tera
         meta = {
           inherit description;
           license = lib.licenses.mit;

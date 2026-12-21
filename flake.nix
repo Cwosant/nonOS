@@ -69,6 +69,7 @@
         ++ builtins.attrValues pastry.flakeModules;
 
         pastry = {
+          rust.enable = true;
           # extra formatters (nix ones come from pastry)
           fmt.extraConfig.programs = {
             isort.enable = true;

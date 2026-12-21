@@ -4,20 +4,26 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
-default = []
+default = ["template-minijinja"] # minijinja gets us a smaller binary
 template-tera = ["dep:tera"]
 template-minijinja = ["dep:minijinja"]
 
 [dependencies]
 libc = "0.2"
-clap = { version = "4", features = ["derive", "env"] }
 eyre = "0.6"
 nurl-channel = { git = "https://github.com/Cwosant/nurl-channel", branch = "main", default-features = false, features = ["small"] }
 serde = { version = "1", features = ["derive"] }
 tera = { version = "2", optional = true }
-minijinja = { version = "3", optional = true, features = ["serde"] }
+minijinja = { version = "3", optional = true, default-features = false, features = ["serde"] }
+
+[dependencies.clap]
+version = "4"
+default-features = false
+features = ["derive", "env", "std", "help", "usage", "error-context", "suggestions"]
+
 
 [profile.release]
+incremental = false
 opt-level = "s" # optimise for speed with 2,3, for size with "s"
 lto = true
 codegen-units = 1
